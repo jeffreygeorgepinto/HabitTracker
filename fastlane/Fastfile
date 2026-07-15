@@ -1,0 +1,26 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Run tests"
+  lane :test do
+    run_tests(
+      project: "HabitTracker.xcodeproj",
+      scheme: "HabitTracker",
+      devices: ["iPhone 16"]
+    )
+  end
+
+  # This lane is not wired to CI yet — it needs an App Store Connect API
+  # key and code signing set up first (Stage 5 of the plan). It's staged
+  # here now so the CI/CD pipeline only needs one more step added later,
+  # instead of a restructure.
+  desc "Push a new build to TestFlight"
+  lane :beta do
+    increment_build_number(xcodeproj: "HabitTracker.xcodeproj")
+    build_app(
+      project: "HabitTracker.xcodeproj",
+      scheme: "HabitTracker"
+    )
+    upload_to_testflight
+  end
+end

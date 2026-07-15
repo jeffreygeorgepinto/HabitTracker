@@ -1,0 +1,5 @@
+# Fill these in once you register the app in App Store Connect (Stage 5).
+# app_identifier("com.yourname.HabitTracker")
+# apple_id("your-apple-id@example.com")
+# itc_team_id("XXXXXXXX")
+# team_id("XXXXXXXX")
